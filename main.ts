@@ -59,6 +59,16 @@ const RULES: Rule[] = [
     why: "the excuse is about replying 'k'",
   },
   {
+    id: "names-the-message",
+    test: (line) => /three paragraphs/i.test(line),
+    why: "the excuse must answer a three-paragraph message, not any message",
+  },
+  {
+    id: "clean-joins",
+    test: (line) => !/  /.test(line),
+    why: `${BEATS.length} beats joined with single spaces`,
+  },
+  {
     id: "no-newline-inside",
     test: (line) => !line.includes("\n") && !line.includes("\r"),
     why: "no hidden line breaks allowed",
